@@ -1,3 +1,3 @@
 * Home
-* Gista Documentation
-  * Getting Started
+* **Gista Documentation**
+  * **Getting Started**
