@@ -1,1 +1,2 @@
-Welcome to the gista wiki!
+# Getting started
+## Installing
