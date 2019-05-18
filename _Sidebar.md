@@ -1,4 +1,4 @@
 * Home
 * **Gista Documentation**
-  * **Installing**
+  * **[installation](https://github.com/aliforever/gista/wiki#installation)**
   * **Getting Started**
