@@ -30,3 +30,18 @@ ex:
 * **CheckpointRequired** has an extra function **GetCheckpointUrl()** that gives you the url to verify the login.
 * **ChallengeRequired** has **GetChallenge()** containing the details about the challenge.
 * **TwoFactorRequired** with **GetTwoFactorInfo()** to get the **TwoFactorIdentifier** needed to complete a 2-factor login.
+
+To use error types you need to cast errors to gista errors:
+```go
+err = i.Login("gista", "youmustbekiddinme", false)
+if err != nil {
+	switch err.(type) {
+	case errs.TwoFactorRequired:
+		twoFactorErr := err.(errs.TwoFactorRequired)
+		fmt.Println(twoFactorErr.GetTwoFactorInfo())
+	default:
+		fmt.Printf("%+v", err)
+	}
+	return
+}
+```
