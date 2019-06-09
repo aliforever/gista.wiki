@@ -8,9 +8,25 @@ go get -u github.com/aliforever/gista
 ## Constructor
 You can pass storageConfig of type `*map[string]string` to have gista work with a different storage rather than the default file storage (currently gista supports file storage only, so pass nil)
 ```go
-i,err := gista.New(nil)
+i, err := gista.New(nil)
 if err != nil {
     fmt.Print(err)
     return
 }
 ```
+## Login
+After initializing a Gista instance, you need to login with an Instagram account, passing true as last argument (force login) will force Gista to ignore any saved sessions for the account.
+```go
+username, password := "gista", "youkiddinme"
+err := gista.Login(username, password, false)
+if err != nil {
+    fmt.Print(err)
+    return
+}
+```
+## Error Types
+Gista has its own error types that makes it easier to work with errors, most errors in gista share "Type" and "Message" and "HTTPResponse". While some of them has even more fields and functions for further details.
+ex: 
+* _CheckpointRequired_ has an extra function _GetCheckpointUrl_ that gives you the url to verify the login.
+* _ChallengeRequired_ has _GetChallenge_ containing the details about the challenge.
+* _TwoFactorRequired_ with _GetTwoFactorInfo_ to get the **TwoFactorIdentifier** needed to complete a 2-factor login.
