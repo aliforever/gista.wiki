@@ -27,6 +27,6 @@ if err != nil {
 ## Error Types
 Gista has its own error types that makes it easier to work with errors, most errors in gista share "Type" and "Message" and "HTTPResponse". While some of them has even more fields and functions for further details.
 ex: 
-* **CheckpointRequired** has an extra function GetCheckpointUrl() that gives you the url to verify the login.
-* **ChallengeRequired** has GetChallenge() containing the details about the challenge.
-* **TwoFactorRequired** with GetTwoFactorInfo() to get the **TwoFactorIdentifier** needed to complete a 2-factor login.
+* **CheckpointRequired** has an extra function **GetCheckpointUrl()** that gives you the url to verify the login.
+* **ChallengeRequired** has **GetChallenge()** containing the details about the challenge.
+* **TwoFactorRequired** with **GetTwoFactorInfo()** to get the **TwoFactorIdentifier** needed to complete a 2-factor login.
